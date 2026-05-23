@@ -1,0 +1,506 @@
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --accent-color: #FFE66D;
+    --text-color: #2c3e50;
+    --light-bg: #ecf0f1;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 50px;
+    animation: slideDown 0.6s ease;
+}
+
+.header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header i {
+    margin-right: 10px;
+}
+
+.header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ===== Main Converter Section ===== */
+.converter-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.converter-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+/* ===== Input Field ===== */
+.input-wrapper {
+    position: relative;
+}
+
+#temperature-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: var(--transition);
+    background: var(--light-bg);
+}
+
+#temperature-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+}
+
+#temperature-input:invalid {
+    border-color: #e74c3c;
+}
+
+.input-error {
+    display: block;
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+/* ===== Radio Buttons ===== */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-option,
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-option input[type="radio"],
+.checkbox-option input[type="checkbox"] {
+    display: none;
+}
+
+.radio-option label,
+.checkbox-option label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 0;
+    font-size: 14px;
+}
+
+.radio-custom,
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.checkbox-custom {
+    border-radius: 4px;
+}
+
+/* Checked state for radio buttons */
+.radio-option input[type="radio"]:checked + label .radio-custom {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+}
+
+.radio-option input[type="radio"]:checked + label .radio-custom::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+}
+
+/* Checked state for checkboxes */
+.checkbox-option input[type="checkbox"]:checked + label .checkbox-custom {
+    border-color: var(--secondary-color);
+    background: var(--secondary-color);
+}
+
+.checkbox-option input[type="checkbox"]:checked + label .checkbox-custom::after {
+    content: '✓';
+    color: var(--white);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* ===== Buttons ===== */
+.convert-btn,
+.reset-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.convert-btn {
+    background: linear-gradient(135deg, var(--primary-color), #ff5252);
+    color: var(--white);
+}
+
+.convert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+}
+
+.convert-btn:active {
+    transform: translateY(0);
+}
+
+.reset-btn {
+    background: var(--light-bg);
+    color: var(--text-color);
+    border: 2px solid #ddd;
+}
+
+.reset-btn:hover {
+    background: #ddd;
+    border-color: #bbb;
+}
+
+/* ===== Results Section ===== */
+.results-section {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.results-section h2 {
+    color: var(--text-color);
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.results-container {
+    min-height: 200px;
+}
+
+.no-results {
+    text-align: center;
+    color: #95a5a6;
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+.result-item {
+    background: linear-gradient(135deg, var(--light-bg), #fff);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary-color);
+    animation: slideIn 0.4s ease;
+}
+
+.result-item:last-child {
+    margin-bottom: 0;
+}
+
+.result-from {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.result-unit {
+    font-size: 14px;
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+/* ===== Formula Guide ===== */
+.formula-guide {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.formula-guide h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: var(--text-color);
+}
+
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.formula-card {
+    background: linear-gradient(135deg, var(--light-bg), #f9f9f9);
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #ecf0f1;
+    transition: var(--transition);
+}
+
+.formula-card:hover {
+    border-color: var(--secondary-color);
+    box-shadow: 0 8px 20px rgba(78, 205, 196, 0.1);
+}
+
+.formula-card h3 {
+    color: var(--text-color);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.formula {
+    background: var(--white);
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ===== Quick Reference ===== */
+.quick-reference {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.quick-reference h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: var(--text-color);
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.reference-item {
+    background: linear-gradient(135deg, var(--accent-color), #ffd97d);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.reference-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 230, 109, 0.3);
+}
+
+.reference-item h4 {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.reference-item p {
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .converter-section {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .converter-card,
+    .results-section {
+        padding: 25px;
+    }
+
+    .formula-grid,
+    .reference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .formula-guide,
+    .quick-reference {
+        padding: 30px 20px;
+    }
+
+    .formula-guide h2,
+    .quick-reference h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px 0;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .converter-card,
+    .results-section {
+        padding: 20px;
+    }
+
+    .convert-btn,
+    .reset-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .result-value {
+        font-size: 24px;
+    }
+
+    .formula-card {
+        padding: 15px;
+    }
+
+    .reference-item {
+        padding: 15px;
+    }
+}

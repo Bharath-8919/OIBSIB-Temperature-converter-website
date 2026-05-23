@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-thermometer-half"></i> Temperature Converter</h1>
+            <p>Convert between Celsius, Fahrenheit, and Kelvin</p>
+        </header>
+
+        <!-- Main Converter Section -->
+        <main class="converter-section">
+            <div class="converter-card">
+                <!-- Input Group -->
+                <div class="form-group">
+                    <label for="temperature-input">Enter Temperature</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="temperature-input" 
+                            placeholder="Enter temperature value"
+                            step="0.01"
+                            required
+                        >
+                        <span class="input-error" id="input-error"></span>
+                    </div>
+                </div>
+
+                <!-- From Unit Selection -->
+                <div class="form-group">
+                    <label>From Unit</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input 
+                                type="radio" 
+                                id="celsius" 
+                                name="from-unit" 
+                                value="celsius" 
+                                checked
+                            >
+                            <label for="celsius">
+                                <span class="radio-custom"></span>
+                                Celsius (°C)
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input 
+                                type="radio" 
+                                id="fahrenheit" 
+                                name="from-unit" 
+                                value="fahrenheit"
+                            >
+                            <label for="fahrenheit">
+                                <span class="radio-custom"></span>
+                                Fahrenheit (°F)
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input 
+                                type="radio" 
+                                id="kelvin" 
+                                name="from-unit" 
+                                value="kelvin"
+                            >
+                            <label for="kelvin">
+                                <span class="radio-custom"></span>
+                                Kelvin (K)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- To Unit Selection -->
+                <div class="form-group">
+                    <label>To Unit (Select All to Convert to All)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input 
+                                type="checkbox" 
+                                id="to-celsius" 
+                                name="to-unit" 
+                                value="celsius"
+                                checked
+                            >
+                            <label for="to-celsius">
+                                <span class="checkbox-custom"></span>
+                                Celsius (°C)
+                            </label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input 
+                                type="checkbox" 
+                                id="to-fahrenheit" 
+                                name="to-unit" 
+                                value="fahrenheit"
+                            >
+                            <label for="to-fahrenheit">
+                                <span class="checkbox-custom"></span>
+                                Fahrenheit (°F)
+                            </label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input 
+                                type="checkbox" 
+                                id="to-kelvin" 
+                                name="to-unit" 
+                                value="kelvin"
+                            >
+                            <label for="to-kelvin">
+                                <span class="checkbox-custom"></span>
+                                Kelvin (K)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Convert Button -->
+                <button class="convert-btn" id="convert-btn">
+                    <i class="fas fa-exchange-alt"></i> Convert
+                </button>
+
+                <!-- Reset Button -->
+                <button class="reset-btn" id="reset-btn">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2>Conversion Results</h2>
+                <div class="results-container" id="results-container">
+                    <p class="no-results">Enter a temperature and click Convert to see results</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Conversion Formula Guide -->
+        <section class="formula-guide">
+            <h2>Conversion Formulas</h2>
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <h3>Celsius to Fahrenheit</h3>
+                    <p class="formula">°F = (°C × 9/5) + 32</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Fahrenheit to Celsius</h3>
+                    <p class="formula">°C = (°F - 32) × 5/9</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Celsius to Kelvin</h3>
+                    <p class="formula">K = °C + 273.15</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Kelvin to Celsius</h3>
+                    <p class="formula">°C = K - 273.15</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Fahrenheit to Kelvin</h3>
+                    <p class="formula">K = (°F - 32) × 5/9 + 273.15</p>
+                </div>
+                <div class="formula-card">
+                    <h3>Kelvin to Fahrenheit</h3>
+                    <p class="formula">°F = (K - 273.15) × 9/5 + 32</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Reference -->
+        <section class="quick-reference">
+            <h2>Quick Reference</h2>
+            <div class="reference-grid">
+                <div class="reference-item">
+                    <h4>Water Freezes</h4>
+                    <p>0°C = 32°F = 273.15K</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Room Temperature</h4>
+                    <p>20°C = 68°F = 293.15K</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Body Temperature</h4>
+                    <p>37°C = 98.6°F = 310.15K</p>
+                </div>
+                <div class="reference-item">
+                    <h4>Water Boils</h4>
+                    <p>100°C = 212°F = 373.15K</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
